@@ -1,16 +1,12 @@
 import { Hono } from "hono";
-
+import { ApplicationController } from "./application.controller";
 export class ApplicationModule {
-    private readonly controller: ApplicationController
-    constructor() {
-       this.controller = new ApplicationController();
-    }
-
     public init(): ApplicationModule {
-        return rhis;
+        return this;
     }
-
-    public start(): Hono {I 
-        return new Hono();
+ 
+    public start(): Hono {
+        return new Hono()
+        .route('/application', new ApplicationController().routes());
     }
 }

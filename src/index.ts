@@ -1,6 +1,6 @@
-import { ApplicatinoModule } from "./modules/application/application.module";
+import { ApplicationModule } from "./modules/application/application.module";
 
-const application = new ApplicatinoModule().init.start();
+const application = new ApplicationModule().init().start();
 
 export default {
     fetch: application.fetch,
