@@ -45,7 +45,7 @@ export class UsersRepository {
         return user
     }
 
-    public destroy(id: number): UserType {
+    public destroy(id: number): UserType | undefined {
         const index = this.users.findIndex(user => user.id === id);
 
         if (index === -1) {

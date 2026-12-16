@@ -16,20 +16,20 @@ export class TasksRepository {
         return this.tasks.some(tasks => tasks.id === id)
     }
 
-    public create(id: number, title: string, comleted: boolean): TasksType | undefined {
+    public create(id: number, title: string, completed: boolean): TasksType | undefined {
         if (this.existsbyUsername(tasks)) {
             return undefined
         }
         const task: TasksType = {
             id: this.nextId(),
-            title, comleted
+            title, completed
 
         };
         this.tasks.push(task);
         return task
     }
 
-    public update(id: number, title: string, comleted: boolean): TasksType {
+    public update(id: number, title: string, completed: boolean): TasksType | undefined {
         const task = this.findById(id);
 
         if (!task) {
@@ -41,7 +41,27 @@ export class TasksRepository {
     }
 
     public toggleCompleted(id: number, title: string, comleted: boolean): TasksType | undefined {
-        if (!)
+        const toggle = this.findById(id);
+
+        if (!toggle) {
+            return undefined
+        }
+
+        toggle.completed = !toggle.completed;
+
+        return toggle
+    }
+     
+    public destroy(id: number): TasksType | undefined {
+        const index = this.tasks.findIndex(tasks => tasks.id === id )
+
+        if (index === -1) {
+            return undefined
+        }
+        return this.tasks.splice(index,1)[0]
+
+       
+
     }
 
     private nextId(): number {
