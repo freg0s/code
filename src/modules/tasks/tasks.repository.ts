@@ -4,13 +4,14 @@ export class TasksRepository {
     private readonly tasks: TasksType[] = [];
 
     public paginate(): TasksType[] {
-        if ((search?.length ?? 0) >= 3) {
+        if (!!search && search.length ?? 0 >= 3) {
             return [
                 ...this.tasks.filter((task) =>
                     task.title.toLowerCase().includes(search.toLowerCase()),
                 )
             ];
         }
+        return [...this.tasks]
     }
 
     public findById(id: number): TasksType | undefined {
