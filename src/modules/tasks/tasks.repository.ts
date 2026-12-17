@@ -12,24 +12,23 @@ export class TasksRepository {
     }
 
 
-    public existsById(id: number): TasksType {
+    public existsById(id: number): boolean {
         return this.tasks.some(tasks => tasks.id === id)
     }
+    
+    
 
-    public create(id: number, title: string, completed: boolean): TasksType | undefined {
-        if (this.existsbyUsername(tasks)) {
-            return undefined
-        }
+   public create(title: string): TasksType {
         const task: TasksType = {
             id: this.nextId(),
-            title, completed
-
+            title,
+            completed: false
         };
         this.tasks.push(task);
-        return task
+        return task;
     }
 
-    public update(id: number, title: string, completed: boolean): TasksType | undefined {
+    public update(id: number, title: string): TasksType | undefined {
         const task = this.findById(id);
 
         if (!task) {
@@ -40,7 +39,7 @@ export class TasksRepository {
         return task
     }
 
-    public toggleCompleted(id: number, title: string, comleted: boolean): TasksType | undefined {
+    public toggleCompleted(id: number): TasksType | undefined {
         const toggle = this.findById(id);
 
         if (!toggle) {
@@ -59,8 +58,6 @@ export class TasksRepository {
             return undefined
         }
         return this.tasks.splice(index,1)[0]
-
-       
 
     }
 

@@ -1,5 +1,6 @@
-import type { TasksRepository } from "./tasks.repository";
+import { TasksRepository } from "./tasks.repository";
 
 export class TasksController {
     constructor (private readonly repository: TasksRepository) {}
 }
+
