@@ -1,4 +1,4 @@
-export type TasksType {
+export type TasksType = {
     id: number;
     title: string;
     completed: boolean;

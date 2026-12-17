@@ -4,7 +4,13 @@ export class TasksRepository {
     private readonly tasks: TasksType[] = [];
 
     public paginate(): TasksType[] {
-        return [...this.tasks]
+        if ((search?.length ?? 0) >= 3) {
+            return [
+                ...this.tasks.filter((task) =>
+                    task.title.toLowerCase().includes(search.toLowerCase()),
+                )
+            ];
+        }
     }
 
     public findById(id: number): TasksType | undefined {
@@ -15,10 +21,10 @@ export class TasksRepository {
     public existsById(id: number): boolean {
         return this.tasks.some(tasks => tasks.id === id)
     }
-    
-    
 
-   public create(title: string): TasksType {
+
+
+    public create(title: string): TasksType {
         const task: TasksType = {
             id: this.nextId(),
             title,
@@ -28,45 +34,36 @@ export class TasksRepository {
         return task;
     }
 
-    public update(id: number, title: string): TasksType | undefined {
+    public update(id: number, title: string, completed: boolean): TasksType | undefined {
         const task = this.findById(id);
 
         if (!task) {
             return undefined
         }
+        if (title) {
+            task.title = title
+        }
 
-        task.title = title;
+        if (completed !== undefined) {
+            task.completed = completed
+        }
+
         return task
     }
 
-    public toggleCompleted(id: number): TasksType | undefined {
-        const toggle = this.findById(id);
-
-        if (!toggle) {
-            return undefined
-        }
-
-        toggle.completed = !toggle.completed;
-
-        return toggle
-    }
-     
     public destroy(id: number): TasksType | undefined {
-        const index = this.tasks.findIndex(tasks => tasks.id === id )
+        const index = this.tasks.findIndex(tasks => tasks.id === id)
 
         if (index === -1) {
             return undefined
         }
-        return this.tasks.splice(index,1)[0]
+        return this.tasks.splice(index, 1)[0]
 
     }
 
     private nextId(): number {
         return Math.max(
-            ...this.tasks.map(tasks => tasks.id),
-            0
-        ) + 1;
+            ...this.tasks.map(tasks => tasks.id), 0) + 1;
     }
-
 
 }
