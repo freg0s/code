@@ -38,7 +38,7 @@ export class TasksController {
         c: Context<AEnv, "/:id", {out: {param: IDParamType}}>,
     ): Promise<TypedResponse<AResult<TasksType>>> {
          const {id} = c.req.valid("param");
-        const task = this.repository.findById(id);
+        const task = this.repository.destroyById(id);
 
         if (!task){
             return c.json({status: false, error: "TASK NOT FOUND"}, 404);
