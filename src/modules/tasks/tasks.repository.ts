@@ -1,7 +1,7 @@
-import type { TasksType } from "./tasks.types";
+import type { TaskType } from "./tasks.types";
 
 export class TasksRepository {
-    private readonly tasks: TasksType[] = [];
+    private readonly tasks: TaskType[] = [];
 
     public paginate(): TasksType[] {
         if (!!search && search.length ?? 0 >= 3) {
