@@ -1,7 +1,11 @@
 import type { TasksRepository } from "./tasks.repository";
 import {Hono, Context, type TypedResponse} from "hono"
-import type { AResult } from "../application/application.types";
-import type {TasksType} from "./tasks.types";
+import type {
+  AEnv,
+  AResult,
+  IDParamType,
+} from "../application/application.types";
+import type {TaskType} from "./tasks.types";
 
 export class TasksController {
     constructor (private readonly repository: TasksRepository) {}
@@ -10,7 +14,7 @@ export class TasksController {
         return new Hono();
     }
 
-    public async paginate(c:Context): Promise<TypedResponse<AReasult<TasksType[]>>> {
+    public async paginate(c:Context): Promise<TypedResponse<AResult<TaskType[]>>> {
         const data = this.repository.paginate();
 
         return c.json({status: true, data});
@@ -18,7 +22,7 @@ export class TasksController {
 
     public async findById(
         c: Context<AEnv, "/:id", {out: {param: IDParamType}}>,
-    ): Promise<TypedResponse<AResult<TasksType>>> {
+    ): Promise<TypedResponse<AResult<TaskType>>> {
         const {id} = c.req.valid("param");
         const task = this.repository.findById(id);
 
@@ -30,15 +34,15 @@ export class TasksController {
 
   //  public async updateByID(
  //       c: Context<AEnv, "/:id", {out: {param: IDParamType}}>,
-  //  ): Promise<TypedResponse<AResult<TasksType>>> {
+  //  ): Promise<TypedResponse<AResult<TaskType>>> {
   //      return;
   //  }
 
     public async destroyById(
         c: Context<AEnv, "/:id", {out: {param: IDParamType}}>,
-    ): Promise<TypedResponse<AResult<TasksType>>> {
+    ): Promise<TypedResponse<AResult<TaskType>>> {
          const {id} = c.req.valid("param");
-        const task = this.repository.destroyById(id);
+        const task = this.repository.destroy(id);
 
         if (!task){
             return c.json({status: false, error: "TASK NOT FOUND"}, 404);

@@ -1,70 +1,73 @@
 import type { TaskType } from "./tasks.types";
 
 export class TasksRepository {
-    private readonly tasks: TaskType[] = [];
+  private readonly tasks: TaskType[] = [];
 
-    public paginate(): TasksType[] {
-        if (!!search && search.length ?? 0 >= 3) {
-            return [
-                ...this.tasks.filter((task) =>
-                    task.title.toLowerCase().includes(search.toLowerCase()),
-                )
-            ];
-        }
-        return [...this.tasks]
+  public paginate(search?: string): TaskType[] {
+    if (!!search && search.length >= 3) {
+      return [
+        ...this.tasks.filter((task) =>
+          task.title.toLowerCase().includes(search.toLowerCase()),
+        ),
+      ];
     }
 
-    public findById(id: number): TasksType | undefined {
-        return this.tasks.find(tasks => tasks.id === id)
+    return [...this.tasks];
+  }
+
+  public findById(id: number): TaskType | undefined {
+    return this.tasks.find((task) => task.id === id);
+  }
+
+  public existsById(id: number): boolean {
+    return this.tasks.some((task) => task.id === id);
+  }
+
+  public create(title: string): TaskType | undefined {
+    const task: TaskType = {
+      id: this.nextId(),
+      title,
+      completed: false,
+    };
+
+    this.tasks.push(task);
+
+    return task;
+  }
+
+  public update(
+    id: number,
+    title?: string,
+    completed?: boolean,
+  ): TaskType | undefined {
+    const task = this.findById(id);
+
+    if (!task) {
+      return undefined;
     }
 
-
-    public existsById(id: number): boolean {
-        return this.tasks.some(tasks => tasks.id === id)
+    if (title) {
+      task.title = title;
     }
 
-
-
-    public create(title: string): TasksType {
-        const task: TasksType = {
-            id: this.nextId(),
-            title,
-            completed: false
-        };
-        this.tasks.push(task);
-        return task;
+    if (completed !== undefined) {
+      task.completed = completed;
     }
 
-    public update(id: number, title: string, completed: boolean): TasksType | undefined {
-        const task = this.findById(id);
+    return task;
+  }
 
-        if (!task) {
-            return undefined
-        }
-        if (title) {
-            task.title = title
-        }
+  public destroy(id: number): TaskType | undefined {
+    const index = this.tasks.findIndex((task) => task.id === id);
 
-        if (completed !== undefined) {
-            task.completed = completed
-        }
-
-        return task
+    if (index === -1) {
+      return undefined;
     }
 
-    public destroy(id: number): TasksType | undefined {
-        const index = this.tasks.findIndex(tasks => tasks.id === id)
+    return this.tasks.splice(index, 1)[0];
+  }
 
-        if (index === -1) {
-            return undefined
-        }
-        return this.tasks.splice(index, 1)[0]
-
-    }
-
-    private nextId(): number {
-        return Math.max(
-            ...this.tasks.map(tasks => tasks.id), 0) + 1;
-    }
-
+  private nextId(): number {
+    return Math.max(...this.tasks.map((task) => task.id), 0) + 1;
+  }
 }
