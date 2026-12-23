@@ -32,7 +32,7 @@ export class UsersController {
         c: Context<AEnv, "/", { out: { json: UserCreateType } }>
     ): Promise<TypedResponse<AResult<UserType>>> {
         const { title, username, password } = c.req.valid("json");
-        const task = this.repository.create(title);
+        const data = this.repository.create(title);
 
         if (!task) {
             return c.json({ status: false, error: "Interval sever error" }, 500);
