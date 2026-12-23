@@ -5,7 +5,6 @@ import {
     AResult,
     IDParamSchema
 } from "../application/application.types";
-import type { TaskType } from "./tasks.types";
 import type {IDParamType,}  from "../application/application.types";
 import { ApplicationValidator } from "../application/application.validator";
 import { type TaskType, taskCreateSchema, taskUpdateSchema } from "./tasks.types";
